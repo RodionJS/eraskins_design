@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Demo</title>
+    <link href="dist/output.css" rel="stylesheet" />
+  </head>
+  <body class="bg-[#242E49] text-center text-gray-400">
+    <!-- ХЕДЕР НА ПК -->
+    <div
+      class="sticky top-0 hidden sm:grid grid-cols-5 grid-rows-1 gap-4 bg-[#181A2F] shadow-cyan-900 shadow-lg px-4 py-2 select-none"
+    >
+      <!-- НАВИГАЦИЯ -->
+      <div class="col-span-2">
+        <nav class="text-lg min-w-[350px]">
+          <ul class="flex space-x-1 mx-auto">
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <a href="#" class="px-3 py-2 block">Sell skins</a>
+            </li>
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <a href="#" class="px-3 py-2 block">About</a>
+            </li>
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <a href="#" class="px-3 py-2 block">FAQ</a>
+            </li>
+            <li
+              class="z-10 hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <a href="#" class="px-3 py-2 block">Contact Us</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <!-- ЛОГОТИП -->
+      <div class="col-start-3 relative">
+        <!-- ДЛИННЫЙ ЛОГОТИП -->
+        <img
+          src="assets/era_skins_logo_blue.svg"
+          alt="eraskins logo"
+          class="w-1/2 min-h-12 max-h-12 mx-auto scale-125 lg:visible invisible cursor-pointer"
+        />
+        <!-- КОРОТКИЙ ЛОГОТИП ПРИ ШИРИНЕ МЕНЬШЕ 1024px -->
+        <img
+          src="assets/only_logo.svg"
+          alt="eraskins logo"
+          class="w-1/2 max-h-12 absolute top-0 -right-16 md:left-1/2 lg:invisible cursor-pointer"
+        />
+      </div>
+      <!-- ЯЗЫК ВАЛЮТА И АККАУНТ -->
+      <div class="col-span-2 col-start-4 flex justify-end">
+        <div class="relative flex ml-auto">
+          <button
+            class="px-1 py-2"
+            onclick="toggleDropdown('languageDropdown', event)"
+          >
+            <img
+              src="assets/english_logo.svg"
+              alt="uk flag"
+              class="max-w-6 min-w-6"
+            />
+          </button>
+          <!-- КНОПКИ ВЫБОРА ЯЗЫКА -->
+          <ul
+            id="languageDropdown"
+            class="absolute w-fit -left-14 top-0 p-1 space-y-1 bg-[#131426] shadow-[inset_15px_8px_60px_-21px_rgb(40,42,82)] border-cyan-900 border rounded-md opacity-0 invisible transform transition-all duration-200 -translate-y-2"
+            onclick="event.stopPropagation()"
+          >
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <a href="#" class="block px-3 py-2">English</a>
+            </li>
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <a href="#" class="block px-3 py-2">Русский</a>
+            </li>
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <a href="#" class="block px-3 py-2">中文</a>
+            </li>
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <a href="#" class="block px-3 py-2">Türk</a>
+            </li>
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <a href="#" class="block px-3 py-2">Čeština</a>
+            </li>
+          </ul>
+          <button
+            class="px-3 py-2"
+            onclick="toggleDropdown('currencyDropdown', event)"
+          >
+            USD
+          </button>
+          <!-- КНОПКИ ВЫБОРА ВАЛЮТЫ -->
+          <ul
+            id="currencyDropdown"
+            class="absolute w-20 top-0 right-2 p-1 space-y-1 bg-[#131426] shadow-[inset_15px_8px_60px_-21px_rgb(40,42,82)] border-cyan-900 border rounded-md opacity-0 invisible transform transition-all duration-200 -translate-y-2"
+            onclick="event.stopPropagation()"
+          >
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <button class="block mx-auto py-2">USD</button>
+            </li>
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <button class="block mx-auto py-2">EUR</button>
+            </li>
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <button class="block mx-auto py-2">GBP</button>
+            </li>
+            <li
+              class="hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] h-fit my-auto transition-all duration-300 ease-out rounded-xl"
+            >
+              <button class="block mx-auto py-2">RUB</button>
+            </li>
+          </ul>
+        </div>
+        <button
+          class="group rounded-2xl bg-[#044e67] shadow-[inset_-37px_-37px_74px_#02232e,inset_37px_37px_74px_#0679a0] hover:shadow-[inset_37px_37px_74px_#033d46,inset_-37px_-37px_74px_#0789b0] h-12 relative overflow-hidden transition-all duration-500 md:duration-700 ease-out scale-95 md:scale-100"
+        >
+          <!-- ПОКАЗЫВАТСЯ ЕСЛИ ПОЛЬЗОВАТЕЛЬ АВТОРИЗОВАН, ДЛЯ СКРЫТИЯ ЗАМЕНИТЬ FLEX НА HIDDEN -->
+          <ul
+            onclick="toggleDropdown('popupDropdown', event)"
+            class="flex md:space-x-2 w-12 md:min-w-52 md:px-1 py-1 items-center justify-center cursor-pointer"
+          >
+            <li>
+              <!-- АВАТАРКА 320*320 -->
+              <img
+                src="assets/pfp.webp"
+                alt="no avatar"
+                class="rounded-xl h-10 w-10 scale-[138%] md:scale-95"
+              />
+            </li>
+            <!-- НИКНЕЙМ ПОЛЬЗОВАТЕЛЯ -->
+            <li
+              class="text-lg text-slate-200 truncate max-w-[150px] hidden md:block"
+            >
+              young fly on the track
+            </li>
+          </ul>
+          <!-- ПОКАЗЫВАЕТСЯ ЕСЛИ НЕ АВТОРИЗОВАН, ДЛЯ ОТОБРАЖЕНИЯ ЗАМЕНИТЬ HIDDEN НА FLEX -->
+          <ul class="hidden space-x-2 w-12 md:w-auto px-1 py-1">
+            <li>
+              <img
+                src="assets/steam_logo.png"
+                alt=""
+                class="h-24 absolute -top-6 -left-5 md:-top-6 md:-left-10 scale-110 scale-x-[185%] md:scale-x-100"
+              />
+            </li>
+            <li
+              class="pl-12 text-slate-300 group-hover:text-white text-md font-semibold invisible md:visible"
+            >
+              Login via Steam
+            </li>
+          </ul>
+        </button>
+        <!-- ВСПЛЫВАЮЩЕЕ МЕНЮ -->
+        <div
+          id="popupDropdown"
+          class="absolute w-72 top-1.5 right-3 p-2 space-y-1 bg-[#131426] shadow-[inset_15px_8px_60px_-21px_rgb(40,42,82)] border-cyan-950 border rounded-3xl opacity-0 invisible -translate-y-2 pointer-events-none transition-all duration-200"
+        >
+          <div
+            class="p-2 pt-0 rounded-2xl bg-[#044e67] shadow-[inset_-37px_-37px_74px_#02232e,inset_37px_37px_74px_#0679a0] h-24 relative"
+          >
+            <!-- АВАТАРКА 320*320 -->
+            <ul class="flex px-2 py-2 relative text-sm text-slate-100">
+              <li class="">
+                <img
+                  src="assets/pfp.webp"
+                  alt="no avatar"
+                  class="rounded-xl h-10 w-10 scale-110"
+                />
+              </li>
+              <!-- ИМЯ ПОЛЬЗОВАТЕЛЯ -->
+              <li class="text-lg font-semibold max-w-48 truncate pl-3 my-auto">
+                young fly on the track track
+              </li>
+              <!-- БАЛАНС -->
+              <li
+                class="absolute left-1.5 -bottom-8 px-2 py-1.5 shadow-[inset_-6px_-6px_75px_-28px_rgba(0,0,0,0.7)] rounded-xl font-semibold font-mono"
+              >
+                308.00$
+              </li>
+              <li
+                class="absolute left-20 -bottom-8 p-1.5 bg-cyan-900 hover:bg-cyan-600 shadow-[inset_-6px_-6px_75px_-28px_rgba(200,200,200,0.7)] duration-200 hover:text-white rounded-xl"
+              >
+                <!-- КНОПКА ВЫВЕСТИ -->
+                <button class="text-xs scale-110 px-1">Withdraw</button>
+              </li>
+              <!-- КНОПКА LOG OUT -->
+              <li
+                class="absolute right-2 -bottom-6 text-slate-400 hover:text-white transition-colors duration-300"
+              >
+                Log out
+              </li>
+            </ul>
+          </div>
+          <ul class="grid-cols-1 grid gap-2 font-semibold text-slate-300 py-2">
+            <li>
+              <!-- КНОПКА INVENTORY -->
+              <button
+                class="relative text-left w-64 mr-auto h-10 pl-12 hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] my-auto transition-all duration-300 ease-out rounded-lg"
+              >
+                <img
+                  class="absolute left-2.5 top-3"
+                  src="assets/Icons/inventory.svg"
+                />
+                <p>Inventory</p>
+              </button>
+            </li>
+            <li>
+              <!--КНОПКА MY OFFERS -->
+              <button
+                class="relative text-left w-64 mr-auto h-10 pl-12 hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] my-auto transition-all duration-300 ease-out rounded-lg"
+              >
+                <img
+                  class="absolute left-2.5 top-3"
+                  src="assets/Icons/offers.svg"
+                />
+                <p>My offers</p>
+              </button>
+            </li>
+            <li>
+              <!-- КНОПКА HISTORY -->
+              <button
+                class="relative text-left w-64 mr-auto h-10 pl-12 hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] my-auto transition-all duration-300 ease-out rounded-lg"
+              >
+                <img
+                  class="absolute left-2.5 top-3"
+                  src="assets/Icons/history.svg"
+                />
+                <p>History</p>
+              </button>
+            </li>
+            <li>
+              <!-- КНОПКА SETTINGS -->
+              <button
+                class="relative text-left w-64 mr-auto h-10 pl-12 hover:bg-cyan-900 hover:text-white hover:shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] my-auto transition-all duration-300 ease-out rounded-lg"
+              >
+                <img
+                  class="absolute left-2.5 top-3"
+                  src="assets/Icons/settings.svg"
+                />
+                <p>Settings</p>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- ХЕДЕР НА МОБИЛЬНЫЕ -->
+    <div class="sm:hidden">
+      <!-- МЕНЮ НАВИГАЦИИ -->
+      <div
+        class="z-20 fixed bottom-0 w-full py-2 bg-[#131426] shadow-[inset_15px_8px_60px_-21px_rgb(40,42,82)] border-t border-cyan-900"
+      >
+        <ul
+          class="flex divide-x w-fit mb-1.5 divide-slate-500 divide-inherit mx-auto"
+        >
+          <!-- КНОПКА С ТРЕМЯ ПОЛОСКАМИ, НАВИГАЦИЯ -->
+          <li class="flex">
+            <img
+              onclick="toggleMobileMenu_left(event)"
+              class="px-6 scale-150 my-auto"
+              src="assets/Icons/lines.svg"
+              alt=""
+            />
+          </li>
+          <!-- КНОПКА МАГАЗИНА -->
+          <li class="flex">
+            <img
+              class="px-6 scale-125 my-auto"
+              src="assets/Icons/shop.svg"
+              alt=""
+            />
+          </li>
+          <!-- ЛОГОТИП, КНОПКА HOME -->
+          <li>
+            <img class="px-6 scale-150 h-9" src="assets/only_logo.svg" alt="" />
+          </li>
+          <!-- КНОПКА ИНВЕНТАРЯ -->
+          <li class="flex">
+            <img
+              class="px-6 scale-125 my-auto"
+              src="assets/Icons/inventory.svg"
+              alt=""
+            />
+          </li>
+          <!-- КНОПКА ПРОФИЛЯ -->
+          <li class="flex">
+            <img
+              onclick="toggleMobileMenu_right(event)"
+              class="px-6 scale-150 my-auto"
+              src="assets/Icons/profile.svg"
+              alt=""
+            />
+          </li>
+        </ul>
+      </div>
+      <!-- МОБИЛЬНОЕ МЕНЮ СЛЕВА -->
+      <!-- transition-transform duration-200 transform translate-x-full -->
+      <div
+        id="popupDropdownMobileLeft"
+        class="z-10 fixed left-0 top-0 h-screen p-2 w-72 bg-[#131426] shadow-[inset_15px_8px_60px_-21px_rgb(40,42,82)] border-cyan-950 border-r transition-transform duration-200 transform -translate-x-full"
+      >
+        <div class="p-2 h-16 mb-6 relative">
+          <img
+            class="scale-110 border-b-2 border-cyan-900 pb-2"
+            src="assets/era_skins_logo_blue.svg"
+            alt=""
+          />
+        </div>
+        <!-- КНОПКИ МОБИЛЬНОГО МЕНЮ СЛЕВА -->
+        <ul
+          class="flex flex-col divide-y px-7 divide-slate-500 font-semibold text-xl text-slate-300 py-5"
+        >
+          <li class="py-2">
+            <!-- КНОПКА SELL SKINS -->
+            <button
+              class="relative text-left w-full mx-auto h-12 pl-12 my-auto"
+            >
+              <img
+                class="absolute left-2.5 top-4 scale-110"
+                src="assets/Icons/shop.svg"
+              />
+              <p>Sell skins</p>
+            </button>
+          </li>
+          <li class="py-2">
+            <!-- КНОПКА ABOUT -->
+            <button
+              class="relative text-left w-full mx-auto h-12 pl-12 my-auto"
+            >
+              <img
+                class="absolute left-2.5 top-4 scale-125"
+                src="assets/Icons/about.svg"
+              />
+              <p>About</p>
+            </button>
+          </li>
+          <li class="py-2">
+            <!-- КНОПКА FAQ -->
+            <button
+              class="relative text-left w-full mx-auto h-12 pl-12 my-auto"
+            >
+              <img
+                class="absolute left-2.5 top-4 scale-125"
+                src="assets/Icons/faq.svg"
+              />
+              <p>FAQ</p>
+            </button>
+          </li>
+          <li class="py-2">
+            <!-- КНОПКА CONTACT US -->
+            <button
+              class="relative text-left w-full mx-auto h-12 pl-12 my-auto"
+            >
+              <img
+                class="absolute left-2.5 top-4 scale-125"
+                src="assets/Icons/concact.svg"
+              />
+              <p>Contact Us</p>
+            </button>
+          </li>
+        </ul>
+        <div
+          class="relative flex mx-auto w-56 pl-2 shadow-[inset_-11px_-15px_100px_-22px_rgba(25,168,190,0.5)] rounded-xl"
+        >
+          <button
+            class="px-1 py-2"
+            onclick="toggleDropdown('languageDropdownMobile', event)"
+          >
+            <img
+              src="assets/english_logo.svg"
+              alt="uk flag"
+              class="max-w-9 min-w-9"
+            />
+          </button>
+          <!-- КНОПКИ ВЫБОРА ЯЗЫКА -->
+          <ul
+            id="languageDropdownMobile"
+            class="absolute w-44 right-6 bottom-4 p-1 space-y-2 bg-[#131426] shadow-[inset_15px_8px_60px_-21px_rgb(40,42,82)] border-cyan-900 border rounded-md opacity-0 invisible transform transition-all duration-200 -translate-y-2 scale-150"
+            onclick="event.stopPropagation()"
+          >
+            <li class="h-fit my-auto">
+              <a href="#" class="block px-3 py-2">English</a>
+            </li>
+            <li class="h-fit my-auto">
+              <a href="#" class="block px-3 py-2">Русский</a>
+            </li>
+            <li class="h-fit my-auto">
+              <a href="#" class="block px-3 py-2">中文</a>
+            </li>
+            <li class="h-fit my-auto">
+              <a href="#" class="block px-3 py-2">Türk</a>
+            </li>
+            <li class="h-fit my-auto">
+              <a href="#" class="block px-3 py-2">Čeština</a>
+            </li>
+          </ul>
+          <button
+            class="px-3 py-2 text-2xl font-semibold text-slate-200"
+            onclick="toggleDropdown('currencyDropdownMobile', event)"
+          >
+            USD
+          </button>
+          <!-- КНОПКИ ВЫБОРА ВАЛЮТЫ -->
+          <ul
+            id="currencyDropdownMobile"
+            class="absolute w-44 right-6 bottom-10 px-1 py-2 space-y-3 bg-[#131426] shadow-[inset_15px_8px_60px_-21px_rgb(40,42,82)] border-cyan-900 border rounded-md opacity-0 invisible transform transition-all duration-200 -translate-y-2 scale-150"
+            onclick="event.stopPropagation()"
+          >
+            <li class="h-fit my-auto">
+              <button class="block mx-auto py-2">USD</button>
+            </li>
+            <li class="h-fit my-auto">
+              <button class="block mx-auto py-2">EUR</button>
+            </li>
+            <li class="h-fit my-auto">
+              <button class="block mx-auto py-2">GBP</button>
+            </li>
+            <li class="h-fit my-auto">
+              <button class="block mx-auto py-2">RUB</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- МОБИЛЬНОЕ МЕНЮ СПРАВА -->
+      <div
+        id="popupDropdownMobileRight"
+        class="z-10 fixed right-0 top-0 h-screen p-2 space-y-1 bg-[#131426] shadow-[inset_15px_8px_60px_-21px_rgb(40,42,82)] border-cyan-950 border-l transition-transform duration-200 transform translate-x-full"
+      >
+        <div
+          class="p-2 pt-1 rounded-2xl bg-[#044e67] shadow-[inset_-37px_-37px_74px_#02232e,inset_37px_37px_74px_#0679a0] h-16 relative"
+        >
+          <!-- АВАТАРКА 320*320 -->
+          <ul class="flex px-1 py-2 relative">
+            <li class="mr-2">
+              <img
+                src="assets/pfp.webp"
+                alt="no avatar"
+                class="rounded-xl h-10 w-10 scale-125"
+              />
+            </li>
+            <!-- ИМЯ ПОЛЬЗОВАТЕЛЯ -->
+            <li
+              class="text-lg font-semibold max-w-52 text-slate-100 truncate pl-3 my-auto"
+            >
+              young fly on the track track
+            </li>
+          </ul>
+        </div>
+        <!-- КНОПКИ МОБИЛЬНОГО МЕНЮ СПРАВА -->
+        <ul
+          class="flex flex-col divide-y px-7 divide-slate-500 font-semibold text-xl text-slate-300 py-2"
+        >
+          <li
+            class="flex text-left w-full mx-auto h-12 pl-3 py-2.5 mb-2 shadow-[inset_-6px_-6px_75px_-28px_rgba(200,200,200,0.7)] rounded-xl text-slate-100 font-light font-mono"
+          >
+            <!-- БАЛАНС -->
+            <p class="mr-7 text-lg">308.00$</p>
+            <div
+              class="flex p-1 bg-cyan-700 bg-opacity-50 rounded-lg shadow-[inset_0px_-4px_59px_3px_rgb(36,46,73)] scale-125"
+            >
+              <!-- КНОПКА ВЫВЕСТИ -->
+              <button class="px-2.5 text-sm">Withdraw</button>
+            </div>
+          </li>
+          <li class="py-2">
+            <!--КНОПКА MY OFFERS -->
+            <button
+              class="relative text-left w-full mx-auto h-12 pl-12 my-auto"
+            >
+              <img
+                class="absolute left-2.5 top-4 scale-110"
+                src="assets/Icons/offers.svg"
+              />
+              <p>My offers</p>
+            </button>
+          </li>
+          <li class="py-2">
+            <!-- КНОПКА HISTORY -->
+            <button
+              class="relative text-left w-full mx-auto h-12 pl-12 my-auto"
+            >
+              <img
+                class="absolute left-2.5 top-4 scale-110"
+                src="assets/Icons/history.svg"
+              />
+              <p>History</p>
+            </button>
+          </li>
+          <li class="py-2">
+            <!-- КНОПКА SETTINGS -->
+            <button
+              class="relative text-left w-full mx-auto h-12 pl-12 my-auto"
+            >
+              <img
+                class="absolute left-2.5 top-4 scale-110"
+                src="assets/Icons/settings.svg"
+              />
+              <p>Settings</p>
+            </button>
+          </li>
+          <li class="py-2">
+            <!-- КНОПКА LOG OUT -->
+            <button
+              class="relative text-left w-full mx-auto h-12 pl-12 my-auto"
+            >
+              <img
+                class="absolute left-2 top-4 scale-125 rotate-180"
+                src="assets/Icons/logout.svg"
+              />
+              <p>Log out</p>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- ТЕКСТ НАПОЛНИТЕЛЬ -->
+    <div>
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio obcaecati
+      molestiae alias dolores enim. Ea rerum culpa nesciunt, laborum cumque
+      veniam corrupti modi aliquam quod ipsum vitae debitis officiis molestiae?
+    </div>
+    <script>
+      // Функция переключения стандартных выпадающих меню
+      function toggleDropdown(id, event) {
+        event.stopPropagation(); // Останавливаем всплытие события
+        var dropdown = document.getElementById(id);
+        if (dropdown.classList.contains("invisible")) {
+          dropdown.classList.remove(
+            "opacity-0",
+            "invisible",
+            "-translate-y-2",
+            "pointer-events-none"
+          );
+          dropdown.classList.add("opacity-100", "visible", "translate-y-0");
+        } else {
+          closeDropdown(id);
+        }
+      }
+
+      // Функция закрытия стандартных выпадающих меню
+      function closeDropdown(id) {
+        var dropdown = document.getElementById(id);
+        dropdown.classList.remove("opacity-100", "visible", "translate-y-0");
+        dropdown.classList.add(
+          "opacity-0",
+          "invisible",
+          "-translate-y-2",
+          "pointer-events-none"
+        );
+      }
+
+      // Обработчик клика по документу (фаза всплытия) для закрытия ПК‑dropdown’ов и мобильных меню
+      document.addEventListener("click", function () {
+        closeDropdown("languageDropdown");
+        closeDropdown("currencyDropdown");
+
+        // Закрытие мобильных меню (самих контейнеров)
+        var mobileMenu_left = document.getElementById(
+          "popupDropdownMobileLeft"
+        );
+        if (!mobileMenu_left.classList.contains("-translate-x-full")) {
+          mobileMenu_left.classList.add("-translate-x-full");
+        }
+        var mobileMenu_right = document.getElementById(
+          "popupDropdownMobileRight"
+        );
+        if (!mobileMenu_right.classList.contains("translate-x-full")) {
+          mobileMenu_right.classList.add("translate-x-full");
+        }
+      });
+
+      // Дополнительный обработчик в фазе перехвата для мобильных dropdown-меню
+      // Он срабатывает до того, как stopPropagation в дочерних элементах предотвратит всплытие.
+      document.addEventListener(
+        "click",
+        function (e) {
+          var langMobile = document.getElementById("languageDropdownMobile");
+          var currMobile = document.getElementById("currencyDropdownMobile");
+          // Если клик произошёл вне мобильного списка языка – закрываем его
+          if (langMobile && !langMobile.contains(e.target)) {
+            closeDropdown("languageDropdownMobile");
+          }
+          // Если клик произошёл вне мобильного списка валют – закрываем его
+          if (currMobile && !currMobile.contains(e.target)) {
+            closeDropdown("currencyDropdownMobile");
+          }
+        },
+        true
+      ); // Флаг capture: true
+
+      // Закрытие списка language при уходе курсора
+      document
+        .getElementById("languageDropdown")
+        .addEventListener("mouseleave", function () {
+          closeDropdown("languageDropdown");
+        });
+
+      // Закрытие списка currency при уходе курсора
+      document
+        .getElementById("currencyDropdown")
+        .addEventListener("mouseleave", function () {
+          closeDropdown("currencyDropdown");
+        });
+
+      // Закрытие мобильного списка language при уходе курсора
+      document
+        .getElementById("languageDropdownMobile")
+        .addEventListener("mouseleave", function () {
+          closeDropdown("languageDropdownMobile");
+        });
+
+      // Закрытие мобильного списка currency при уходе курсора
+      document
+        .getElementById("currencyDropdownMobile")
+        .addEventListener("mouseleave", function () {
+          closeDropdown("currencyDropdownMobile");
+        });
+
+      // Закрытие popup-меню ПК при уходе курсора
+      document
+        .getElementById("popupDropdown")
+        .addEventListener("mouseleave", function () {
+          closeDropdown("popupDropdown");
+        });
+
+      // Функция для переключения мобильного меню справа с анимацией
+      function toggleMobileMenu_right(event) {
+        event.stopPropagation(); // Предотвращаем всплытие, чтобы не сработал document‑клик
+        var mobileMenu_right = document.getElementById(
+          "popupDropdownMobileRight"
+        );
+        var mobileMenu_left = document.getElementById(
+          "popupDropdownMobileLeft"
+        );
+        // Если левое меню открыто, закрываем его
+        if (!mobileMenu_left.classList.contains("-translate-x-full")) {
+          mobileMenu_left.classList.add("-translate-x-full");
+        }
+        mobileMenu_right.classList.toggle("translate-x-full");
+      }
+
+      // Функция для переключения мобильного меню слева с анимацией
+      function toggleMobileMenu_left(event) {
+        event.stopPropagation(); // Предотвращаем всплытие, чтобы не сработал document‑клик
+        var mobileMenu_left = document.getElementById(
+          "popupDropdownMobileLeft"
+        );
+        var mobileMenu_right = document.getElementById(
+          "popupDropdownMobileRight"
+        );
+        // Если правое меню открыто, закрываем его
+        if (!mobileMenu_right.classList.contains("translate-x-full")) {
+          mobileMenu_right.classList.add("translate-x-full");
+        }
+        mobileMenu_left.classList.toggle("-translate-x-full");
+      }
+
+      // Обработчики клика для мобильных контейнеров сохраняем, чтобы предотвратить закрытие меню при клике внутри
+      document
+        .getElementById("popupDropdownMobileRight")
+        .addEventListener("click", function (event) {
+          event.stopPropagation();
+        });
+      document
+        .getElementById("popupDropdownMobileLeft")
+        .addEventListener("click", function (event) {
+          event.stopPropagation();
+        });
+    </script>
+  </body>
+</html>
